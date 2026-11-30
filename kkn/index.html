@@ -1687,8 +1687,8 @@ details.lipat p{margin-bottom:10px}
     S.penempatan = null; S.penempatanTersimpan = false;
     S.nPosko = Math.max(1, Math.min(S.nPosko, dimuat.length));
     S.nBugis = Math.min(S.nBugis, S.nPosko); S.nMakassar = Math.min(S.nMakassar, S.nPosko - S.nBugis);
-    atur({
-      layar: 'penempatan', lPesanBaris: '',
+    pindahLayar('penempatan', {
+      lPesanBaris: '',
       riwayat: [{ id: id, kunci: 'peserta', waktu: new Date().toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }), jenis: 'Peserta', berkas: 'Google Sheet pendaftaran (langsung)', baru: dimuat.length, ubah: 0, lewat: hasil.length - dimuat.length, oleh: 'Peramban ini', status: 'Berhasil' }]
         .concat(S.riwayat.map(function (r) { return r.kunci === 'peserta' && r.status === 'Berhasil' ? Object.assign({}, r, { status: 'Digantikan' }) : r; }))
     }, 'layar:penempatan');
@@ -1895,8 +1895,13 @@ details.lipat p{margin-bottom:10px}
     if (location.hash === '#utama' && history.state && history.state.layar) return history.state.layar;
     return Object.keys(FRAGMEN_LAYAR).find(function (layar) { return FRAGMEN_LAYAR[layar] === location.hash; }) || 'ringkasan';
   }
-  function pilihLayar(layar) {
-    atur({ layar: layar, tanyaBatal: null, tanyaKosong: false });
+  function pilihLayar(layar, perubahan, fokusKe) {
+    atur(Object.assign({ layar: layar, tanyaBatal: null, tanyaKosong: false }, perubahan), fokusKe);
+  }
+  function pindahLayar(layar, perubahan, fokusKe) {
+    var fragmen = FRAGMEN_LAYAR[layar];
+    if (location.hash !== fragmen) history.pushState(null, '', fragmen || location.pathname + location.search);
+    pilihLayar(layar, perubahan, fokusKe);
   }
   function sinkronLayar() {
     if (location.hash === '#utama' && !history.state) history.replaceState({ layar: S.layar }, '');
@@ -1909,11 +1914,7 @@ details.lipat p{margin-bottom:10px}
     if (!t || t.disabled) return;
     var bagian = t.getAttribute('data-a').split(':');
     var a = bagian[0], v = bagian[1];
-    if (a === 'layar') {
-      var fragmen = FRAGMEN_LAYAR[v];
-      if (location.hash !== fragmen) history.pushState(null, '', fragmen || location.pathname + location.search);
-      pilihLayar(v);
-    }
+    if (a === 'layar') pindahLayar(v);
     else if (a === 'b-simpan-kunci') {
       var kb = S.bKunci.trim();
       if (!kb) atur({ bGalatKunci: 'Kunci masih kosong.' }, 'b-kunci');
@@ -1975,7 +1976,7 @@ details.lipat p{margin-bottom:10px}
       else ubahStatusPendaftar(v, 'Ditolak', alasan);
     }
     else if (a === 'l-pakai') pakaiPendaftar();
-    else if (a === 'riwayat-buka') atur({ layar: 'riwayat', langkah: 1, berkas: null, berkasData: null, lewati: false, saring: 'semua' }, 'layar:riwayat');
+    else if (a === 'riwayat-buka') pindahLayar('riwayat', { langkah: 1, berkas: null, berkasData: null, lewati: false, saring: 'semua' }, 'layar:riwayat');
     else if (a === 'impor-lagi') { atur({ langkah: 1, berkas: null, berkasData: null, lewati: false, saring: 'semua' }); utama.focus({ preventScroll: true }); }
     else if (a === 'acak') {
       var susunan = susunSatuan();
