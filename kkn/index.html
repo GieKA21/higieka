@@ -344,7 +344,7 @@ details.lipat p{margin-bottom:10px}
     alamatAdmin: '', kunciAdmin: '', alamatDraft: '', kunciDraft: '', L: null, lStatus: '', lPesan: '', lWaktu: 0,
     lSaring: 'semua', lFak: '', lCari: '', tolakNim: null, alasan: '', lPesanBaris: '', mengubah: {}, masuk: {}, hanyaVerif: true,
     // Buka absen: kunci dan riwayat di localStorage tersendiri (lihat bukaAbsen).
-    bKunci: '', bGanti: false, bNim: '', bKe: '1', bHasil: null, bGalat: ''
+    bKunci: '', bGanti: false, bNim: '', bKe: '1', bHasil: null, bGalat: '', bGalatKunci: ''
   };
 
   var IMPOR = {
@@ -1789,7 +1789,7 @@ details.lipat p{margin-bottom:10px}
   async function buatKode() {
     var rahasia = (bacaLokal(KUNCI_BUKA) || '').trim();
     var nim = S.bNim.trim();
-    if (!rahasia) { atur({ bGalat: 'Simpan kunci rahasia dulu.' }, 'b-kunci'); return; }
+    if (!rahasia) { atur({ bGalatKunci: 'Simpan kunci rahasia dulu.' }, 'b-kunci'); return; }
     if (!/^[0-9]{5,20}$/.test(nim)) { atur({ bGalat: 'NIM hanya berisi angka, 5 sampai 20 digit.' }, 'b-nim'); return; }
     if (!(window.crypto && crypto.subtle)) { atur({ bGalat: 'Peramban ini tidak mendukung pembuatan kode.' }); return; }
     var sekarang = Date.now(), tanggal = tanggalWita(sekarang), ke = Number(S.bKe);
@@ -1806,7 +1806,9 @@ details.lipat p{margin-bottom:10px}
 
     if (!adaKunci || S.bGanti) {
       html += '<section class="kartu sempit-maks"><div><h2>Kunci rahasia</h2><p class="sub">Sama dengan kunci RAHASIA_BUKA_ABSEN pada build aplikasi. Disimpan di peramban ini saja.</p></div>' +
-        '<div class="isian"><label for="b-kunci">Kunci</label><input id="b-kunci" type="password" autocomplete="off" spellcheck="false" translate="no" value="' + esc(S.bKunci) + '"></div>' +
+        '<div class="isian"><label for="b-kunci">Kunci</label><input id="b-kunci" type="password" autocomplete="off" spellcheck="false" translate="no" value="' + esc(S.bKunci) + '"' +
+        (S.bGalatKunci ? ' aria-invalid="true" aria-describedby="b-galat-kunci">' +
+          '<p class="galat-isian" id="b-galat-kunci" role="alert">' + esc(S.bGalatKunci) + '</p>' : ' aria-invalid="false">') + '</div>' +
         '<div class="baris"><button type="button" class="tombol utama" data-a="b-simpan-kunci">Simpan kunci</button>' +
         (S.bGanti ? '<button type="button" class="tombol" data-a="b-batal-kunci">Batal</button>' : '') + '</div></section>';
     }
@@ -1886,19 +1888,39 @@ details.lipat p{margin-bottom:10px}
     render(fokusKe);
   }
 
+  var FRAGMEN_LAYAR = {
+    ringkasan: '', pendaftar: '#pendaftar', impor: '#impor', penempatan: '#penempatan', buka: '#buka-absen', riwayat: '#riwayat'
+  };
+  function layarDariAlamat() {
+    if (location.hash === '#utama' && history.state && history.state.layar) return history.state.layar;
+    return Object.keys(FRAGMEN_LAYAR).find(function (layar) { return FRAGMEN_LAYAR[layar] === location.hash; }) || 'ringkasan';
+  }
+  function pilihLayar(layar) {
+    atur({ layar: layar, tanyaBatal: null, tanyaKosong: false });
+  }
+  function sinkronLayar() {
+    if (location.hash === '#utama' && !history.state) history.replaceState({ layar: S.layar }, '');
+    var layar = layarDariAlamat();
+    if (layar !== S.layar) pilihLayar(layar);
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-a]');
     if (!t || t.disabled) return;
     var bagian = t.getAttribute('data-a').split(':');
     var a = bagian[0], v = bagian[1];
-    if (a === 'layar') atur({ layar: v, tanyaBatal: null, tanyaKosong: false });
+    if (a === 'layar') {
+      var fragmen = FRAGMEN_LAYAR[v];
+      if (location.hash !== fragmen) history.pushState(null, '', fragmen || location.pathname + location.search);
+      pilihLayar(v);
+    }
     else if (a === 'b-simpan-kunci') {
       var kb = S.bKunci.trim();
-      if (!kb) atur({ bGalat: 'Kunci masih kosong.' }, 'b-kunci');
-      else { tulisLokal(KUNCI_BUKA, kb); atur({ bKunci: '', bGanti: false, bGalat: '' }, 'b-nim'); }
+      if (!kb) atur({ bGalatKunci: 'Kunci masih kosong.' }, 'b-kunci');
+      else { tulisLokal(KUNCI_BUKA, kb); atur({ bKunci: '', bGanti: false, bGalat: '', bGalatKunci: '' }, 'b-nim'); }
     }
-    else if (a === 'b-ganti-kunci') atur({ bGanti: true, bKunci: '', bGalat: '' }, 'b-kunci');
-    else if (a === 'b-batal-kunci') atur({ bGanti: false, bKunci: '', bGalat: '' });
+    else if (a === 'b-ganti-kunci') atur({ bGanti: true, bKunci: '', bGalat: '', bGalatKunci: '' }, 'b-kunci');
+    else if (a === 'b-batal-kunci') atur({ bGanti: false, bKunci: '', bGalat: '', bGalatKunci: '' });
     else if (a === 'b-hapus-kunci') { hapusLokal(KUNCI_BUKA); atur({ bGanti: false, bKunci: '', bHasil: null }, 'b-kunci'); }
     else if (a === 'b-kosongkan') { hapusLokal(RIWAYAT_BUKA); atur({}); }
     else if (a === 'rentang') atur({ rentang: v });
@@ -2059,7 +2081,10 @@ details.lipat p{margin-bottom:10px}
     else if (t.id === 'alasan') S.alasan = t.value;
     else if (t.id === 'l-kunci') S.kunciDraft = t.value;
     else if (t.id === 'l-alamat') S.alamatDraft = t.value;
-    else if (t.id === 'b-kunci') S.bKunci = t.value;
+    else if (t.id === 'b-kunci') {
+      S.bKunci = t.value;
+      if (S.bGalatKunci && t.value.trim()) atur({ bGalatKunci: '' });
+    }
     else if (t.id === 'b-nim') atur({ bNim: t.value, bKe: usulanKe(t.value.trim()), bGalat: '' });
   });
   document.addEventListener('submit', function (e) {
@@ -2082,8 +2107,9 @@ details.lipat p{margin-bottom:10px}
   });
 
   muat();
-  // Alamat lama /kkn/buka-absen/ dialihkan ke /kkn/#buka-absen.
-  if (location.hash === '#buka-absen') S.layar = 'buka';
+  S.layar = layarDariAlamat();
+  window.addEventListener('hashchange', sinkronLayar);
+  window.addEventListener('popstate', sinkronLayar);
   render();
   cekPendaftar();
   setInterval(function () { if (document.visibilityState !== 'hidden') cekPendaftar(); }, JEDA_CEK);
