@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>As Shadiq Nur</title>
-<meta name="description" content="As Shadiq Nur, mahasiswa Teknik Informatika UIN Alauddin Makassar. Membuat aplikasi untuk masalah yang ditemui sendiri: presensi KKN di iOS, simulasi lokasi iPhone, dan pemeriksa naskah skripsi.">
+<title>As Shadiq Nur · Pengembang Aplikasi Mobile</title>
+<meta name="description" content="As Shadiq Nur, mahasiswa Teknik Informatika UIN Alauddin Makassar yang membuat aplikasi iOS dan Android dengan React Native, termasuk aplikasi presensi KKN dengan verifikasi wajah di perangkat.">
 <link rel="canonical" href="https://higieka.web.id/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://higieka.web.id/">
-<meta property="og:title" content="As Shadiq Nur">
-<meta property="og:description" content="Mahasiswa Teknik Informatika UIN Alauddin Makassar. Membuat aplikasi untuk masalah yang ditemui sendiri.">
+<meta property="og:title" content="As Shadiq Nur · Pengembang Aplikasi Mobile">
+<meta property="og:description" content="Mahasiswa Teknik Informatika UIN Alauddin Makassar yang membuat aplikasi iOS dan Android.">
 <meta property="og:locale" content="id_ID">
 <meta property="og:image" content="https://higieka.web.id/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -1449,8 +1449,8 @@ footer p{margin:0;font-size:.85rem;color:var(--muted)}
 
   <div class="hero__inner wrap">
     <div class="hero__text">
-      <h1>Hi, Manusia yang membangun .</h1>
-      <p class="kicker">As Shadiq Nur · Teknik Informatika, UIN Alauddin Makassar</p>
+      <h1>Hi, saya manusia yang suka membangun.</h1>
+      <p class="kicker">As Shadiq Nur · Pengembang aplikasi iOS dan Android · Teknik Informatika, UIN Alauddin Makassar</p>
       <div class="hero__actions">
         <a class="button" href="mailto:asshadiqnur21@gmail.com">Hubungi saya</a>
         <a class="text-link" href="#proyek">Lihat proyek <span aria-hidden="true">›</span></a>
@@ -1471,7 +1471,7 @@ footer p{margin:0;font-size:.85rem;color:var(--muted)}
         <p class="now__head"><i aria-hidden="true"></i>Saat ini</p>
         <p class="now__main"><span class="dot" aria-hidden="true"></span>Menyusun tugas akhir</p>
         <p class="now__sub">Makassar · <span id="jam">WITA</span></p>
-        <p class="now__sub">Terbuka untuk kerja lepas dan kolaborasi riset</p>
+        <p class="now__sub">Terbuka untuk posisi pengembang mobile dan kerja lepas</p>
       </div>
     </div>
   </div>
@@ -1483,11 +1483,19 @@ footer p{margin:0;font-size:.85rem;color:var(--muted)}
     <h2 id="tentang" class="reveal">Tentang</h2>
     <div class="reveal">
       <p>
-        Saya membuat aplikasi untuk kebutuhan di kampus, termasuk presensi KKN di iPhone
-        dan alat pengujian lokasi dari Windows.
+        Saya senang membangun sesuatu yang benar-benar dipakai orang. Sebagian besar proyek
+        di halaman ini berawal dari masalah yang saya temui sendiri di kampus, lalu saya
+        kerjakan sampai bisa digunakan.
       </p>
       <p>
-        Sehari-hari saya menggunakan Python dan TypeScript.
+        Fokus saya saat ini adalah aplikasi mobile. Saya menulis ulang aplikasi presensi
+        LKH KKN dengan React Native dan TypeScript agar satu kode berjalan di iPhone dan
+        Android, termasuk verifikasi wajah yang tetap bekerja tanpa internet.
+      </p>
+      <p>
+        Untuk pekerjaan yang berulang, saya membuat alat kecil dengan Python, seperti
+        pemeriksa format naskah skripsi dan pengumpul data penelitian. Saya mahasiswa
+        tingkat akhir Teknik Informatika di UIN Alauddin Makassar.
       </p>
     </div>
   </section>
@@ -1497,43 +1505,6 @@ footer p{margin:0;font-size:.85rem;color:var(--muted)}
       <h2 id="proyek">Proyek</h2>
       <p class="lead">Visual setiap proyek adalah ilustrasi, bukan tangkapan layar.</p>
     </header>
-
-    <article class="surface panel panel--lokasi reveal" aria-labelledby="lokasi-judul">
-      <div class="panel__text">
-        <div class="meta"><h3 id="lokasi-judul">Lokasi</h3><span class="tag tag--live">Dipakai · 2026</span></div>
-        <p>
-          Aplikasi Windows untuk menguji fitur lokasi di iPhone.
-          Lokasi diatur melalui joystick, peta, atau koordinat.
-        </p>
-        <p>
-          Koneksi disiapkan otomatis. Proses gerak berhenti saat joystick diam.
-        </p>
-        <p class="stack">Python · Tkinter · pymobiledevice3 · tkintermapview</p>
-      </div>
-
-      <figure class="demo">
-        <div class="demo__head" aria-hidden="true"><span>Lokasi · sesi DVT aktif</span><em>Demo</em></div>
-        <div class="demo__body">
-          <div class="map" id="peta" aria-hidden="true">
-            <div class="map__pin"></div>
-            <p class="map__hint">Pilih titik di peta</p>
-            <div class="map__label" id="koordinat">-5.147700, 119.432700</div>
-          </div>
-          <div class="ctrl">
-            <div class="stick" id="stick" tabindex="0" role="application" aria-roledescription="joystick"
-                 aria-label="Joystick. Seret, atau tekan tombol panah untuk menggerakkan penanda." aria-describedby="koordinat"><i></i></div>
-            <div class="readout">
-              <div><span>Kecepatan</span><span>Sepeda · 7 m/s</span></div>
-              <div><span>Terowongan</span><span>Tersambung</span></div>
-              <div><span>Keep-alive</span><span>3×/detik</span></div>
-              <div><span>Gelung gerak</span><span id="gelung">berhenti</span></div>
-              <div><span>CPU saat diam</span><span>0%</span></div>
-            </div>
-          </div>
-        </div>
-        <figcaption>Tiruan antarmuka Lokasi. Seret joystick atau pilih titik di peta untuk mencobanya.</figcaption>
-      </figure>
-    </article>
 
     <article class="surface panel panel--lkh reveal" id="lkh" aria-labelledby="lkh-judul">
       <figure>
@@ -1579,8 +1550,11 @@ footer p{margin:0;font-size:.85rem;color:var(--muted)}
       <div class="panel__text">
         <div class="meta"><h3 id="lkh-judul">LKH KKN untuk iOS</h3><span class="tag tag--done">Selesai · 2026</span></div>
         <p>
-          Versi iPhone dari aplikasi presensi KKN yang semula hanya tersedia di Android.
-          Pencocokan wajah dengan foto pendaftaran dilakukan di perangkat.
+          Versi iPhone dari aplikasi presensi KKN yang semula hanya tersedia di Android,
+          ditulis dengan React Native agar satu kode dapat dipakai di kedua platform.
+          Pencocokan wajah dengan foto pendaftaran dilakukan di perangkat, sehingga presensi
+          tetap berjalan di posko yang sulit sinyal. Aplikasi ini disiapkan untuk sekitar
+          1.000 peserta KKN.
         </p>
         <div class="finding">
           <p class="finding__label">Temuan keamanan</p>
@@ -1595,6 +1569,43 @@ footer p{margin:0;font-size:.85rem;color:var(--muted)}
         </a>
         <p class="stack">React Native · Expo · TypeScript · VisionCamera · TensorFlow Lite</p>
       </div>
+    </article>
+
+    <article class="surface panel panel--lokasi reveal" aria-labelledby="lokasi-judul">
+      <div class="panel__text">
+        <div class="meta"><h3 id="lokasi-judul">Lokasi</h3><span class="tag tag--live">Dipakai · 2026</span></div>
+        <p>
+          Aplikasi Windows untuk menguji fitur lokasi di iPhone.
+          Lokasi diatur melalui joystick, peta, atau koordinat.
+        </p>
+        <p>
+          Koneksi disiapkan otomatis. Proses gerak berhenti saat joystick diam.
+        </p>
+        <p class="stack">Python · Tkinter · pymobiledevice3 · tkintermapview</p>
+      </div>
+
+      <figure class="demo">
+        <div class="demo__head" aria-hidden="true"><span>Lokasi · sesi DVT aktif</span><em>Demo</em></div>
+        <div class="demo__body">
+          <div class="map" id="peta" aria-hidden="true">
+            <div class="map__pin"></div>
+            <p class="map__hint">Pilih titik di peta</p>
+            <div class="map__label" id="koordinat">-5.147700, 119.432700</div>
+          </div>
+          <div class="ctrl">
+            <div class="stick" id="stick" tabindex="0" role="application" aria-roledescription="joystick"
+                 aria-label="Joystick. Seret, atau tekan tombol panah untuk menggerakkan penanda." aria-describedby="koordinat"><i></i></div>
+            <div class="readout">
+              <div><span>Kecepatan</span><span>Sepeda · 7 m/s</span></div>
+              <div><span>Terowongan</span><span>Tersambung</span></div>
+              <div><span>Keep-alive</span><span>3×/detik</span></div>
+              <div><span>Gelung gerak</span><span id="gelung">berhenti</span></div>
+              <div><span>CPU saat diam</span><span>0%</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Tiruan antarmuka Lokasi. Seret joystick atau pilih titik di peta untuk mencobanya.</figcaption>
+      </figure>
     </article>
 
     <div class="duo">
